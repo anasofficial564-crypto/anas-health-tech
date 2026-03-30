@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Anas Health Tech - جدید ٹیکنالوجی اور ہومیوپیتھک معلومات کا مرکز">
+    <title>Anas Health Tech | ہومیوپیتھک پورٹل</title>
+    
+    <style>
+        :root {
+            --primary: #27ae60; --dark-bg: #121212; --light-bg: #f8f9fa;
+            --card-l: #ffffff; --card-d: #1e1e1e; --txt-l: #333; --txt-d: #f0f0f0;
+        }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; transition: 0.3s; background: var(--light-bg); color: var(--txt-l); }
+        body.dark { background: var(--dark-bg); color: var(--txt-d); }
+
+        /* Header & Navigation */
+        header { background: #2c3e50; color: white; padding: 40px 20px; text-align: center; position: relative; }
+        nav { background: white; padding: 12px; text-align: center; position: sticky; top: 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 1000; }
+        body.dark nav { background: #222; border-bottom: 1px solid #333; }
+        nav a { text-decoration: none; color: inherit; margin: 0 15px; font-weight: bold; cursor: pointer; }
+
+        .container { max-width: 900px; margin: auto; padding: 20px; }
+        .card { background: var(--card-l); padding: 25px; border-radius: 15px; margin-bottom: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        body.dark .card { background: var(--card-d); }
+
+        /* Controls */
+        .mode-btn { position: absolute; top: 20px; left: 20px; background: var(--primary); color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; }
+        
+        /* Medicine Input Section (Admin Like) */
+        .admin-area { border: 2px dashed var(--primary); padding: 15px; margin-bottom: 30px; border-radius: 10px; }
+        input, textarea { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; background: inherit; color: inherit; }
+        .publish-btn { background: var(--primary); color: white; border: none; padding: 12px; width: 100%; border-radius: 8px; font-size: 16px; cursor: pointer; }
+
+        /* Blog/Medicine Post Style */
+        .med-post { border-right: 5px solid var(--primary); padding-right: 15px; margin-bottom: 30px; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* WhatsApp */
+        .wa-float { position: fixed; bottom: 20px; left: 20px; background: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); z-index: 1000; }
+        
+        footer { text-align: center; padding: 30px; background: #2c3e50; color: white; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <button class="mode-btn" onclick="toggleMode()">ڈارک موڈ</button>
+    <h1>Anas Health Tech</h1>
+    <p>صحت اور ٹیکنالوجی کا جدید انسائیکلوپیڈیا</p>
+</header>
+
+<nav>
+    <a onclick="showSection('home')">ہوم</a>
+    <a onclick="showSection('add')">نئی دوا شامل کریں</a>
+    <a onclick="showSection('list')">ادویات کی فہرست</a>
+</nav>
+
+<div class="container">
+    <div id="home-sec" class="card">
+        <h2>خوش آمدید!</h2>
+        <p>یہ آپ کا اپنا ہیلتھ پورٹل ہے۔ یہاں آپ ہومیوپیتھک ادویات کی تفصیلات محفوظ کر سکتے ہیں اور انہیں دنیا کے ساتھ شیئر کر سکتے ہیں۔</p>
+    </div>
+
+    <div id="add-sec" class="card admin-area" style="display:none;">
+        <h3>نئی میڈیسن شائع کریں</h3>
+        <input type="text" id="medTitle" placeholder="دوا کا نام (مثلاً: Aconite 30)">
+        <textarea id="medDesc" rows="6" placeholder="دوا کی مکمل تفصیل، علامات اور خوراک یہاں لکھیں..."></textarea>
+        <button class="publish-btn" onclick="publishMed()">گوگل پر شائع کریں (Save)</button>
+    </div>
+
+    <div id="list-sec" class="card">
+        <h3>شائع شدہ ادویات</h3>
+        <div id="medContainer">
+            <div class="med-post">
+                <h4>مثال: Aconite Napellus</h4>
+                <p>یہ اچانک بخار اور خوف کی بہترین دوا ہے۔ (یہ ایک نمونہ ہے، آپ نئی دوا اوپر سے شامل کریں)۔</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<a href="https://wa.me/923000000000" class="wa-float" target="_blank">WP</a>
+
+<footer>
+    <p>© 2026 Anas Health Tech | ڈیزائن بائے انس</p>
+</footer>
+
+<script>
+    // ڈارک موڈ کنٹرول
+    function toggleMode() {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+    }
+
+    // سیکشن بدلنے کا فنکشن
+    function showSection(sec) {
+        document.getElementById('home-sec').style.display = sec === 'home' ? 'block' : 'none';
+        document.getElementById('add-sec').style.display = sec === 'add' ? 'block' : 'none';
+        document.getElementById('list-sec').style.display = (sec === 'list' || sec === 'home') ? 'block' : 'none';
+    }
+
+    // میڈیسن شائع کرنے کا فنکشن
+    function publishMed() {
+        const title = document.getElementById('medTitle').value;
+        const desc = document.getElementById('medDesc').value;
+
+        if(title === "" || desc === "") {
+            alert("براہ کرم نام اور تفصیل دونوں لکھیں!");
+            return;
+        }
+
+        const container = document.getElementById('medContainer');
+        const newPost = document.createElement('div');
+        newPost.className = 'med-post';
+        newPost.innerHTML = `<h4>${title}</h4><p>${desc}</p><hr>`;
+        
+        container.prepend(newPost); // نئی دوا سب سے اوپر دکھائیں
+
+        // فارم خالی کریں اور لسٹ دکھائیں
+        document.getElementById('medTitle').value = "";
+        document.getElementById('medDesc').value = "";
+        alert("دوا کامیابی سے شائع ہو گئی ہے!");
+        showSection('list');
+    }
+
+    // لوڈ ہوتے وقت سیٹنگز چیک کریں
+    window.onload = () => {
+        if (localStorage.getItem('theme') === 'dark') document.body.classList.add('dark');
+    };
+</script>
+
+</body>
+</html>
